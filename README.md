@@ -1,21 +1,25 @@
 # The Audrey Lifestyle Park
 
-A complete, responsive, single-page website for The Audrey Lifestyle Park in Siaya, Kenya. It is built with plain HTML, CSS and JavaScript; there are no dependencies or build steps.
+A responsive, single-page website for The Audrey Lifestyle Park in Siaya, Kenya. It uses plain HTML, CSS and JavaScript, with no build tools or external libraries.
 
-## Upload to GitHub Pages
+## Publish with GitHub Pages
 
-1. Download and extract the ZIP file.
-2. Open your GitHub repository and choose **Add file → Upload files**.
-3. Upload `index.html`, `README.md`, and the complete `assets` folder together. Keep the folder structure as it is.
-4. Commit the upload to the `main` branch.
-5. Go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-6. GitHub will show your website address in the Pages settings after it publishes.
+1. Download and extract this ZIP.
+2. Create a GitHub repository for the website, or open the repository you want to use.
+3. Upload everything inside the extracted folder to the repository root, including `.nojekyll`, `404.html`, `site.webmanifest` and the entire `assets` folder. Keep the folder structure unchanged.
+4. Commit the files to the `main` branch.
+5. Open **Settings > Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/(root)`, then save.
+6. Open the Pages URL shown in those settings after deployment completes.
 
-## Included
+## What's included
 
-- The Audrey logo and real venue, team and guest photos.
-- A photo gallery, event details, location, Facebook link and Google Maps directions.
-- Grand opening booking details and a WhatsApp link to the club manager.
-- Mobile-friendly navigation and page layout.
+- Audrey branding and real venue, guest and entertainment photos.
+- Responsive layout, accessible navigation, subtle scroll transitions, search and social sharing metadata, and a custom 404 page.
+- Audrey-branded browser icon and web app manifest.
+- An interactive full-screen photo gallery, experience highlights, Facebook updates, a WhatsApp booking enquiry form, and map directions.
+- No event dates, opening hours, menus or ticket prices that could become outdated.
 
-The event dates and booking details reflect the supplied December 2026 flyers. Update the event section and payment/contact details if they change before you upload the site.
+## Keep information current
+
+The event section directs visitors to Facebook and WhatsApp for confirmed event dates, opening hours, entry prices and booking availability. Update the contact number or social link in `index.html` if the business details change. To add an event, edit the cards in the `#events` section and include its date, entry price and booking conditions only after confirming them. For reliable link previews on Facebook and other social platforms, after publishing replace the `og:image` value in `index.html` with the full GitHub Pages URL to `assets/venue-main-hall.jpg`.
+

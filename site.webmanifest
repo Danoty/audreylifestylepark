@@ -1,0 +1,17 @@
+{
+  "name": "The Audrey Lifestyle Park",
+  "short_name": "The Audrey",
+  "description": "Play, relax and unwind at The Audrey Lifestyle Park in Siaya, Kenya.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#21100b",
+  "theme_color": "#21100b",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

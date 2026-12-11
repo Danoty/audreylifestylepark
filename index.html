@@ -4,12 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#21100b">
-  <meta name="description" content="The Audrey Lifestyle Park is Siaya's new place to play, relax and unwind. Find us in Siaya Town CBD, behind Siaya Stadium.">
+  <meta name="description" content="Discover The Audrey Lifestyle Park in Siaya: a spacious lounge and events venue for music, football, celebrations and good company. Behind Siaya Stadium.">
   <meta property="og:title" content="The Audrey Lifestyle Park | Siaya">
-  <meta property="og:description" content="Good company, lively nights and room to celebrate. Find The Audrey in Siaya Town CBD, behind Siaya Stadium.">
+  <meta property="og:description" content="Music, big-screen football and room to celebrate in Siaya Town CBD, behind Siaya Stadium.">
   <meta property="og:image" content="assets/venue-main-hall.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Audrey Lifestyle Park">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow">
   <link rel="icon" href="assets/audrey-logo.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
   <title>The Audrey Lifestyle Park | Siaya</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "name": "The Audrey Lifestyle Park",
+    "description": "A lounge and events venue for music, big-screen sport and celebrations in Siaya Town CBD, behind Siaya Stadium.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Siaya",
+      "addressCountry": "KE"
+    },
+    "telephone": "+254791485669",
+    "sameAs": ["https://www.facebook.com/profile.php?id=100092837594750"]
+  }
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -105,10 +126,20 @@
     .gallery .section-head p { color: #6b5742; }
     .gallery-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-auto-rows: 210px; gap: 14px; }
     .gallery-tile { position: relative; min-width: 0; overflow: hidden; background: #32180f; }
+    .gallery-tile { cursor: zoom-in; }
     .gallery-tile:first-child { grid-row: span 2; }
     .gallery-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
     .gallery-tile:hover img { transform: scale(1.04); }
     .gallery-tile figcaption { position: absolute; inset: auto 0 0; padding: 28px 16px 14px; color: white; font-size: .78rem; font-weight: 750; background: linear-gradient(transparent,rgba(20,8,4,.85)); }
+    .gallery-tile:focus-visible { outline: 4px solid #a46412; outline-offset: 4px; z-index: 1; }
+    .lightbox { width: min(1100px,calc(100% - 28px)); max-width: none; max-height: calc(100% - 28px); padding: 0; overflow: hidden; border: 1px solid rgba(255,210,26,.52); border-radius: 10px; background: #140905; color: var(--cream); box-shadow: 0 28px 100px rgba(0,0,0,.6); }
+    .lightbox::backdrop { background: rgba(9,4,2,.88); backdrop-filter: blur(8px); }
+    .lightbox figure { display: grid; grid-template-rows: minmax(0,1fr) auto; height: min(88vh,900px); margin: 0; }
+    .lightbox img { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #090504; }
+    .lightbox figcaption { padding: 15px 20px; color: #f7e8cf; font-size: .9rem; }
+    .lightbox-close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: rgba(20,9,5,.84); color: white; font-size: 1.5rem; cursor: pointer; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
     .events { background: #1a0c08; }
     .event-list { border-top: 1px solid var(--line); }
     .event { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 28px; padding: 26px 6px; border-bottom: 1px solid var(--line); transition: padding .2s, background .2s; }
@@ -127,6 +158,18 @@
     .booking-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 24px; padding: 18px 20px; border: 1px solid var(--line); background: rgba(255,213,27,.045); color: #d9c9b5; font-size: .88rem; }
     .booking-note strong { color: var(--gold); }
     .booking-note a { color: var(--gold); font-weight: 800; }
+    .booking-form { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-top: 22px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(145deg,rgba(255,210,26,.08),rgba(255,255,255,.015) 55%),#21100b; }
+    .booking-form .form-intro, .booking-form button, .booking-form .privacy-note { grid-column: 1 / -1; }
+    .booking-form .form-intro { margin: 0 0 2px; }
+    .booking-form h3 { margin: 0 0 5px; color: var(--cream); font-family: var(--serif); font-size: 1.65rem; font-weight: 500; }
+    .booking-form .form-intro p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .booking-form label { display: grid; gap: 7px; color: #e6d8c5; font-size: .78rem; font-weight: 750; }
+    .booking-form input, .booking-form select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid rgba(255,248,232,.22); border-radius: 4px; background: #160a06; color: var(--cream); font: inherit; }
+    .booking-form input:focus, .booking-form select:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .booking-form button { justify-self: start; border: 0; cursor: pointer; }
+    .booking-form .privacy-note { margin: -5px 0 0; color: #aa9986; font-size: .75rem; }
+    .floating-whatsapp { position: fixed; z-index: 9; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 19px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: #168b51; color: white; font-size: .86rem; font-weight: 850; box-shadow: 0 12px 32px rgba(0,0,0,.32); transition: transform .2s,background .2s; }
+    .floating-whatsapp:hover { transform: translateY(-3px); background: #117644; }
     .venue { padding: 0; background: #312016; }
     .venue-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 430px; }
     .venue-art { position: relative; min-height: 430px; overflow: hidden; background: linear-gradient(125deg,#8a5b2f,#3c2418 75%); }
@@ -201,7 +244,7 @@
       .footer-links { gap: 14px 22px; }
       .responsible { text-align: left; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
     /* Polished visual pass: warm editorial photography, clearer cards and stronger calls to action. */
     :root { --gold: #ffd21a; --gold-soft: #f4b733; --line: rgba(255,210,26,.25); }
     a:focus-visible, button:focus-visible { outline: 3px solid #fff2a6; outline-offset: 4px; }
@@ -238,6 +281,20 @@
     .booking-note { border-radius: 7px; padding: 20px 24px; }
     .venue-art { min-height: 500px; }
     .venue-sign { border-radius: 5px; backdrop-filter: blur(7px); }
+    .event-list .evergreen { min-height: 230px; }
+    .event-list .evergreen .event-info { padding: 0; }
+    .event-list .evergreen .event-info h3 { margin-top: 13px; }
+    .event-list .evergreen .event-tag { padding-top: 12px; border-top: 1px solid var(--line); width: 100%; color: #d9c9b5; }
+    .event-list .evergreen .event-tag a { color: var(--gold); font-weight: 800; }
+    .booking-note a { display: inline-flex; align-items: center; gap: 8px; }
+    .booking-note .button { color: #21100b; }
+    @media (max-width: 900px) { .booking-form { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 620px) { .booking-form { grid-template-columns: 1fr; padding: 20px; } .booking-form button { width: 100%; } .floating-whatsapp { right: 14px; bottom: 14px; min-height: 48px; padding-inline: 16px; } }
+    .experience-card:first-child { background: #32180f url("assets/venue-wide.jpg") center/cover; }
+    .experience-card:nth-child(2) { background: #572b18 url("assets/dj-session.jpg") center/cover; }
+    .experience-card:nth-child(3) { background: #78471c url("assets/guests-night.jpg") center/cover; }
+    .experience-card:nth-child(4) { background: #4c2725 url("assets/football-night.jpg") center/cover; }
+    .experience-card:nth-child(5) { background: #715326 url("assets/venue-bar.jpg") center/cover; }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 45px; }
       .scene { height: 430px; }
@@ -262,7 +319,7 @@
   </style>
 </head>
 <body>
-  <div class="topline">Now open in Siaya <span>&bull;</span> Play &middot; Relax &middot; Unwind</div>
+  <div class="topline">The Audrey Lifestyle Park <span>&bull;</span> Play &middot; Relax &middot; Unwind</div>
   <header>
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="The Audrey Lifestyle Park home">
@@ -283,35 +340,35 @@
     <section class="hero" id="home">
       <div class="hero-grid wrap">
         <div>
-          <p class="eyebrow">A new place to unwind</p>
-          <h1>Siaya, your new favourite <em>escape.</em></h1>
-          <p class="hero-copy">Good company, lively nights and room to celebrate. Step into The Audrey Lifestyle Park and make the evening yours.</p>
+          <p class="eyebrow">Play &middot; Relax &middot; Unwind</p>
+          <h1>Make it a night to <em>remember.</em></h1>
+          <p class="hero-copy">A spacious Siaya destination for music, big-screen football, celebrations and unhurried time with your people. Welcome to The Audrey Lifestyle Park.</p>
           <div class="hero-actions">
-            <a class="button" href="#events">Explore what’s on</a>
-            <a class="button-outline" href="#visit">Plan your visit</a>
+            <a class="button" href="https://wa.me/254791485669?text=Hello%20The%20Audrey%2C%20I%27d%20like%20to%20ask%20about%20booking." target="_blank" rel="noopener">Ask about a booking</a>
+            <a class="button-outline" href="#visit">Find the park</a>
           </div>
           <div class="hero-note"><span class="pin" aria-hidden="true">&#9679;</span><span>Siaya Town CBD &middot; Behind Siaya Stadium</span></div>
         </div>
         <div class="scene" role="img" aria-label="The Audrey Lifestyle Park event hall in Siaya">
-          <img class="scene-photo" src="assets/venue-main-hall.jpg" alt="The Audrey's spacious event hall, ready to welcome guests" fetchpriority="high">
+          <img class="scene-photo" src="assets/venue-main-hall.jpg" alt="The spacious interior at The Audrey Lifestyle Park in Siaya" fetchpriority="high">
           <div class="scene-stamp">Play<br>Relax<br>Unwind</div>
           <div class="scene-label"><span></span> Your night starts here</div>
         </div>
       </div>
     </section>
-    <div class="ticker"><div class="ticker-inner wrap"><span>Dining</span><b>&bull;</b><span>Good music</span><b>&bull;</b><span>Great company</span><b>&bull;</b><span>Siaya, Kenya</span></div></div>
+    <div class="ticker"><div class="ticker-inner wrap"><span>Live music</span><b>&bull;</b><span>Big-screen sport</span><b>&bull;</b><span>Room to celebrate</span><b>&bull;</b><span>Siaya, Kenya</span></div></div>
     <section class="section experience" id="experience">
       <div class="wrap">
         <div class="section-head">
           <div><p class="kicker">The Audrey experience</p><h2>One place.<br>Many good reasons.</h2></div>
-          <p>Come for a relaxed meal, meet your people for the evening, or make a celebration feel special. The Audrey brings the moments together under one roof.</p>
+          <p>From a catch-up with friends to a lively event night, enjoy the indoor lounge, bar, big-screen sport and room to bring your people together.</p>
         </div>
         <div class="experience-grid">
           <article class="experience-card"><span class="number">01 / Gather</span><h3>Make room for the whole crew.</h3><p>A spacious setting for catching up, sharing a meal and celebrating together.</p></article>
-          <article class="experience-card"><span class="number">02 / Dine</span><h3>Stay for the evening.</h3><p>Settle in, enjoy good company and let the night unfold.</p></article>
-          <article class="experience-card"><span class="number">03 / Celebrate</span><h3>Your moments, your way.</h3><p>From a night out to a special occasion, bring your people together.</p></article>
-          <article class="experience-card"><span class="number">04 / Feel it</span><h3>Music brings us closer.</h3><p>Live entertainment and themed nights give every visit its own energy.</p></article>
-          <article class="experience-card"><span class="number">05 / Unwind</span><h3>Take a breath. Enjoy Siaya.</h3><p>Find your seat, slow down and make yourself at home.</p></article>
+          <article class="experience-card"><span class="number">02 / Live music</span><h3>Feel the room come alive.</h3><p>DJ sessions and special events bring the energy to your night.</p></article>
+          <article class="experience-card"><span class="number">03 / Good company</span><h3>Make memories together.</h3><p>Settle in with friends and enjoy a welcoming place to meet.</p></article>
+          <article class="experience-card"><span class="number">04 / Match day</span><h3>Catch the big game.</h3><p>Follow the action on the screens and share the moment.</p></article>
+          <article class="experience-card"><span class="number">05 / Lounge & bar</span><h3>Ease into the evening.</h3><p>Relax in the indoor lounge and bar area.</p></article>
         </div>
       </div>
     </section>
@@ -319,7 +376,7 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="kicker">A look around</p><h2>See you at The Audrey.</h2></div>
-          <p>Take a look inside our Siaya space, meet the welcoming team and picture your next evening here.</p>
+          <p>A glimpse of the room, the music, match nights and the people who make The Audrey.</p>
         </div>
         <div class="gallery-grid">
           <figure class="gallery-tile"><img src="assets/venue-wide.jpg" alt="Wide view across the Audrey event hall and upper level" loading="lazy"><figcaption>Room to gather, celebrate and unwind</figcaption></figure>
@@ -327,35 +384,38 @@
           <figure class="gallery-tile"><img src="assets/guests.jpg" alt="Guests sharing a moment at The Audrey" loading="lazy"><figcaption>Good company, always</figcaption></figure>
           <figure class="gallery-tile"><img src="assets/team-at-the-bar.jpg" alt="The Audrey team welcoming guests" loading="lazy"><figcaption>Our team is ready to welcome you</figcaption></figure>
           <figure class="gallery-tile"><img src="assets/team-member.jpg" alt="A member of The Audrey team at work" loading="lazy"><figcaption>Service with a smile</figcaption></figure>
+          <figure class="gallery-tile"><img src="assets/dj-session.jpg" alt="A DJ performing at The Audrey Lifestyle Park" loading="lazy"><figcaption>DJ sessions and event nights</figcaption></figure>
+          <figure class="gallery-tile"><img src="assets/football-night.jpg" alt="Guests watching football on a large screen at The Audrey" loading="lazy"><figcaption>Big-screen match nights</figcaption></figure>
+          <figure class="gallery-tile"><img src="assets/guests-night.jpg" alt="Guests enjoying an evening together at The Audrey" loading="lazy"><figcaption>Good people. Good nights.</figcaption></figure>
+          <figure class="gallery-tile"><img src="assets/dj-floor.jpg" alt="The Audrey's DJ booth and upper-level event space" loading="lazy"><figcaption>Space to celebrate</figcaption></figure>
         </div>
       </div>
     </section>
+    <dialog class="lightbox" id="photoLightbox" aria-label="Photo viewer">
+      <button class="lightbox-close" type="button" aria-label="Close photo viewer">&times;</button>
+      <figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+    </dialog>
     <section class="section events" id="events">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="kicker">The calendar</p><h2>Coming up at Audrey.</h2></div>
-          <p>Save the dates, invite your people and join us in Siaya for the next big nights.</p>
+          <div><p class="kicker">Stay in the loop</p><h2>Your next Audrey night starts here.</h2></div>
+          <p>Event dates, performers, entry prices and availability can change. Message the team or check Facebook for the latest confirmed details.</p>
         </div>
         <div class="event-list">
-                              <article class="event">
-            <div class="event-date"><b>04</b><span>Dec &middot; Fri</span></div>
-            <div class="event-info"><span class="type">Grand opening &middot; Today</span><h3>The Audrey Grand Opening</h3><p>Live performance by Johnny Junior &middot; DJs Cass, Lyrical HD &amp; Hype Legend &middot; Hosted by Pengle Jaluo Namba Wan &amp; MC OCS</p></div>
-            <div class="event-tag"><b>All tickets KES 1,000</b>Book your entry now</div>
-            <img class="event-poster" src="assets/grand-launch-booking.jpg" alt="Official grand opening ticket and booking notice" loading="lazy">
-          </article>
-          <article class="event">
-            <div class="event-date"><b>06</b><span>Dec &middot; Sun</span></div>
-            <div class="event-info"><span class="type">Sunday session</span><h3>Audrey Vibes Sunday</h3><p>Featuring DJ Dimore &middot; Hosted by Arsenal Fans</p></div>
-            <div class="event-tag"><b>Sunday, your way</b>Siaya Town CBD</div>
-          </article>
-          <article class="event">
-            <div class="event-date"><b>09</b><span>Dec &middot; Wed</span></div>
-            <div class="event-info"><span class="type">Midweek edition</span><h3>Bad Habits Wednesday</h3><p>Vibes by DJ Quinnsy</p></div>
-            <div class="event-tag"><b>Wednesday night</b>Behind Siaya Stadium</div>
-          </article>
+          <article class="event evergreen"><div class="event-info"><span class="type">Live entertainment</span><h3>Find your next event.</h3><p>Follow The Audrey for the latest DJ line-ups, special nights and event announcements.</p></div><div class="event-tag"><a href="https://www.facebook.com/profile.php?id=100092837594750" target="_blank" rel="noopener">See updates on Facebook &rarr;</a></div></article>
+          <article class="event evergreen"><div class="event-info"><span class="type">Bookings & celebrations</span><h3>Bring your people together.</h3><p>Ask the club manager about reservations, group plans and current availability.</p></div><div class="event-tag"><a href="https://wa.me/254791485669?text=Hello%20The%20Audrey%2C%20I%27d%20like%20to%20ask%20about%20a%20booking." target="_blank" rel="noopener">WhatsApp 0791 485 669 &rarr;</a></div></article>
+          <article class="event evergreen"><div class="event-info"><span class="type">Match nights</span><h3>Watch together.</h3><p>Enjoy live sport on screen in a spacious setting with your friends.</p></div><div class="event-tag"><a href="https://wa.me/254791485669?text=Hello%20The%20Audrey%2C%20please%20share%20current%20match%20night%20details." target="_blank" rel="noopener">Ask about match nights &rarr;</a></div></article>
         </div>
-        <div class="event-foot"><p>Event details can change. Check the latest updates before you travel.</p><a class="button-outline" href="https://www.facebook.com/profile.php?id=100092837594750" target="_blank" rel="noopener">See event updates</a></div>
-        <div class="booking-note"><strong>Booking enquiries</strong><span>Paybill 522533 &middot; Account 8454192</span><a href="https://wa.me/254791485669?text=Hello%20The%20Audrey%2C%20I%27d%20like%20to%20book%20for%20the%20grand%20opening." target="_blank" rel="noopener">WhatsApp the club manager: 0791 485 669</a></div>
+        <div class="event-foot"><p>Opening hours, event details and entry prices are confirmed by the team.</p><a class="button-outline" href="https://www.facebook.com/profile.php?id=100092837594750" target="_blank" rel="noopener">Follow The Audrey on Facebook</a></div>
+        <form class="booking-form" id="bookingForm">
+          <div class="form-intro"><h3>Plan your Audrey visit</h3><p>Share a few details and WhatsApp will open with your booking enquiry ready to send.</p></div>
+          <label for="bookingName">Your name<input id="bookingName" name="name" autocomplete="name" required placeholder="e.g. Daniel"></label>
+          <label for="bookingDate">Preferred date<input id="bookingDate" name="date" type="date" required></label>
+          <label for="bookingGuests">Group size<select id="bookingGuests" name="guests" required><option value="">Select group size</option><option>1–5 people</option><option>6–10 people</option><option>11–20 people</option><option>More than 20</option></select></label>
+          <label for="bookingOccasion">What are you planning?<select id="bookingOccasion" name="occasion" required><option value="">Choose an option</option><option>Casual visit</option><option>Birthday or celebration</option><option>Group booking</option><option>Event or private function</option><option>Match night</option><option>Other</option></select></label>
+          <button class="button" type="submit">Continue on WhatsApp&nbsp; &rarr;</button>
+          <p class="privacy-note">Your details are not stored on this website. WhatsApp opens so you can review and send the enquiry.</p>
+        </form>
       </div>
     </section>
     <section class="venue" id="visit">
@@ -364,8 +424,8 @@
         <div class="venue-copy">
           <p class="kicker">Come find us</p>
           <h2>Your next good night is closer than you think.</h2>
-          <p>Make your way to the heart of Siaya and find The Audrey just behind the stadium.</p>
-          <div class="address"><span class="pin" aria-hidden="true">⌖</span><div>Siaya Town CBD<small>Behind Siaya Stadium, Siaya, Kenya</small></div></div>
+          <p>Find The Audrey in Siaya Town CBD, just behind Siaya Stadium. Message ahead for current hours, event information or booking availability.</p>
+          <div class="address"><span class="pin" aria-hidden="true">&#x2316;</span><div>Siaya Town CBD<small>Behind Siaya Stadium, Siaya, Kenya</small></div></div>
           <a class="button" href="https://www.google.com/maps/search/?api=1&query=The+Audrey+Lifestyle+Park+Siaya" target="_blank" rel="noopener">Open directions</a>
         </div>
       </div>
@@ -378,9 +438,10 @@
         <span class="footer-tag">Play &middot; Relax &middot; Unwind</span>
         <div class="footer-links"><a href="#experience">Experience</a><a href="#gallery">Gallery</a><a href="#events">Events</a><a href="#visit">Location</a><a href="https://www.facebook.com/profile.php?id=100092837594750" target="_blank" rel="noopener">Facebook</a></div>
       </div>
-      <div class="footer-bottom"><p>&copy; 2026 The Audrey Lifestyle Park &middot; Siaya, Kenya</p><p class="responsible">For adults 18+. Please enjoy responsibly. Excessive alcohol consumption is harmful to your health.</p></div>
+      <div class="footer-bottom"><p>&copy; 2026 The Audrey Lifestyle Park &middot; Siaya, Kenya</p><p class="responsible">Alcohol is not for sale to persons under 18. Please drink responsibly. Excessive alcohol consumption is harmful to your health.</p></div>
     </div>
   </footer>
+  <a class="floating-whatsapp" href="https://wa.me/254791485669?text=Hello%20The%20Audrey%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with The Audrey on WhatsApp"><span aria-hidden="true">WA</span> Chat with us</a>
   <script>
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
@@ -394,6 +455,62 @@
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Open menu");
     }));
+    const photoDialog = document.getElementById("photoLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closePhotoButton = photoDialog.querySelector(".lightbox-close");
+    document.querySelectorAll(".gallery-tile").forEach(tile => {
+      const image = tile.querySelector("img");
+      const caption = tile.querySelector("figcaption")?.textContent.trim() || image.alt;
+      tile.tabIndex = 0;
+      tile.setAttribute("role", "button");
+      tile.setAttribute("aria-label", `View full-size photo: ${caption}`);
+      const openPhoto = () => {
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt;
+        lightboxCaption.textContent = caption;
+        photoDialog.showModal();
+      };
+      tile.addEventListener("click", openPhoto);
+      tile.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openPhoto();
+        }
+      });
+    });
+    closePhotoButton.addEventListener("click", () => photoDialog.close());
+    photoDialog.addEventListener("click", event => {
+      if (event.target === photoDialog) photoDialog.close();
+    });
+    const revealItems = document.querySelectorAll(".section-head,.experience-card,.gallery-tile,.event,.venue-copy");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      }), { threshold: .12 });
+      revealItems.forEach(item => {
+        item.classList.add("reveal");
+        revealObserver.observe(item);
+      });
+    }
+    document.getElementById("bookingForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const message = [
+        "Hello The Audrey, I’d like to enquire about a visit or booking.",
+        `Name: ${form.get("name")}`,
+        `Preferred date: ${form.get("date")}`,
+        `Group size: ${form.get("guests")}`,
+        `Occasion: ${form.get("occasion")}`
+      ].join("\n");
+      window.open(`https://wa.me/254791485669?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
   </script>
 </body>
 </html>
+
+
+
